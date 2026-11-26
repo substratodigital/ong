@@ -8,7 +8,6 @@ import {
   Building2,
   ChevronDown,
   ClipboardCheck,
-  Clock3,
   Coins,
   Download,
   Eye,
@@ -18,7 +17,6 @@ import {
   HandHeart,
   HeartHandshake,
   Instagram,
-  LayoutGrid,
   MapPin,
   Menu,
   Phone,
@@ -763,7 +761,7 @@ function App() {
                 <div className="survey-spotlight__copy">
                   <span className="survey-spotlight__badge">
                     <ClipboardCheck size={15} aria-hidden="true" />
-                    Diagnóstico Nacional · Pesquisa 2026
+                    Pesquisa Netdobem
                   </span>
                   <h2 id="survey-spotlight-title">
                     Conhecer para fortalecer quem acolhe.
@@ -773,18 +771,6 @@ function App() {
                     Bem. Suas respostas ajudam a construir o retrato real do acolhimento e a direcionar apoios,
                     capacitação e recursos da nossa rede.
                   </p>
-
-                  <div className="survey-spotlight__pills">
-                    <span>
-                      <LayoutGrid size={16} aria-hidden="true" /> Etapas curtas (~10 questões)
-                    </span>
-                    <span>
-                      <Clock3 size={16} aria-hidden="true" /> Salvo automaticamente
-                    </span>
-                    <span>
-                      <ShieldCheck size={16} aria-hidden="true" /> 100% institucional (LGPD/ECA)
-                    </span>
-                  </div>
 
                   <div className="survey-spotlight__actions">
                     <a
