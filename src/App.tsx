@@ -8,6 +8,7 @@ import {
   Building2,
   ChevronDown,
   ClipboardCheck,
+  Clock3,
   Coins,
   Download,
   Eye,
@@ -17,6 +18,7 @@ import {
   HandHeart,
   HeartHandshake,
   Instagram,
+  LayoutGrid,
   MapPin,
   Menu,
   Phone,
@@ -546,10 +548,20 @@ function App() {
             <a style={{ '--order': 4 } as CSSProperties} href="#transparencia" onClick={(e) => navigateToSection('#transparencia', e)}>
               Transparência
             </a>
-            <a style={{ '--order': 5 } as CSSProperties} href="/contato" onClick={openContactPage}>
+            <a
+              style={{ '--order': 5 } as CSSProperties}
+              className="nav__survey"
+              href="https://portal.netdobem.org.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              Pesquisa
+            </a>
+            <a style={{ '--order': 6 } as CSSProperties} href="/contato" onClick={openContactPage}>
               Contato
             </a>
-            <a style={{ '--order': 6 } as CSSProperties} className="nav__donate" href="/contato" onClick={openContactPage}>
+            <a style={{ '--order': 7 } as CSSProperties} className="nav__donate" href="/contato" onClick={openContactPage}>
               Quero ajudar <ArrowRight size={18} />
             </a>
             <div className="nav__mobile-footer">
@@ -738,6 +750,73 @@ function App() {
                     </button>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* DESTAQUE: PESQUISA NACIONAL DAS CASAS DE ACOLHIMENTO (PORTAL) */}
+          <section className="survey-spotlight section" id="pesquisa-nacional" aria-labelledby="survey-spotlight-title">
+            <div className="survey-spotlight__wash survey-spotlight__wash--mint" aria-hidden="true" />
+            <div className="survey-spotlight__wash survey-spotlight__wash--yellow" aria-hidden="true" />
+            <div className="container">
+              <div className="survey-spotlight__card" data-reveal>
+                <div className="survey-spotlight__copy">
+                  <span className="survey-spotlight__badge">
+                    <ClipboardCheck size={15} aria-hidden="true" />
+                    Diagnóstico Nacional · Pesquisa 2026
+                  </span>
+                  <h2 id="survey-spotlight-title">
+                    Conhecer para fortalecer quem acolhe.
+                  </h2>
+                  <p className="survey-spotlight__lead">
+                    Convidamos casas de acolhimento e organizações sociais a participarem da pesquisa da Fundação Net do
+                    Bem. Suas respostas ajudam a construir o retrato real do acolhimento e a direcionar apoios,
+                    capacitação e recursos da nossa rede.
+                  </p>
+
+                  <div className="survey-spotlight__pills">
+                    <span>
+                      <LayoutGrid size={16} aria-hidden="true" /> Etapas curtas (~10 questões)
+                    </span>
+                    <span>
+                      <Clock3 size={16} aria-hidden="true" /> Salvo automaticamente
+                    </span>
+                    <span>
+                      <ShieldCheck size={16} aria-hidden="true" /> 100% institucional (LGPD/ECA)
+                    </span>
+                  </div>
+
+                  <div className="survey-spotlight__actions">
+                    <a
+                      className="survey-spotlight__cta"
+                      href="https://portal.netdobem.org.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>Participar da Pesquisa</span>
+                      <ArrowRight size={19} aria-hidden="true" />
+                    </a>
+                    <span className="survey-spotlight__url-hint">
+                      Acesso seguro em <strong>portal.netdobem.org.br</strong>
+                    </span>
+                  </div>
+                </div>
+
+                <figure className="survey-spotlight__visual" data-image-reveal>
+                  <div className="survey-spotlight__image-frame">
+                    <img
+                      src="/v6/pesquisa-mapeamento-netdobem.webp"
+                      alt="Ilustração em massinha de duas pessoas mapeando casas de acolhimento conectadas em rede com uma lupa"
+                      width={1024}
+                      height={571}
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption>
+                    <strong>Mapeamento colaborativo em rede.</strong>
+                    <span>Cada instituição participante fortalece o diagnóstico nacional da infância.</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </section>
