@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fluxograma de Parcerias — Fundação Net do Bem</title>
+  <style>
+    :root {
+      --primary: #1f5137;
+      --primary-mid: #24593d;
+      --primary-border: #2b6747;
+      --primary-light: #eef6f0;
+      --primary-zebra: #f6faf7;
+      --success: #1b7f5a;
+      --success-light: #e3f5ec;
+      --warn: #9a3412;
+      --warn-light: #fef3c7;
+      --warn-border: #f59e0b;
+      --border: #cce0d4;
+      --text: #222925;
+      --muted: #5a6b61;
+      --bg: #eef3f0;
+      --card: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.32;
+      padding: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 1120px;
+      margin: 0 auto 12px auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(31, 81, 55, 0.06);
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .progress-wrap { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--primary); }
+    .progress-bar { width: 130px; height: 10px; background: #dce7e0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), #34a06c); transition: width 0.25s ease; }
+    .autosave-hint { font-size: 11.5px; color: var(--muted); }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button {
+      border: none;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+    button:hover { filter: brightness(0.94); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary-mid); color: #fff; }
+    .btn-secondary { background: #e3ece6; color: var(--primary); }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+
+    .mobile-phase-bar, .mobile-phase-nav, .mobile-phase-banner { display: none; }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px 14px 20px;
+      box-shadow: 0 6px 22px rgba(31, 81, 55, 0.08);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary-border);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .brand-wrap { display: flex; align-items: center; gap: 12px; }
+    .brand-logo { height: 42px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand h1 { font-size: 16.5px; color: var(--primary); letter-spacing: 0.1px; line-height: 1.2; }
+    .brand p { font-size: 10.8px; color: var(--muted); margin-top: 2px; }
+
+    .sla-badge {
+      background: var(--primary-light);
+      border: 1px solid #a8cfb6;
+      border-left: 4px solid var(--primary-mid);
+      color: var(--primary);
+      padding: 5px 10px;
+      border-radius: 6px;
+      text-align: right;
+      font-size: 10.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sla-badge strong { display: block; font-size: 12px; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 2.1fr 1.2fr 1.3fr 1.1fr 1fr 1fr;
+      gap: 6px 10px;
+      background: var(--primary-zebra);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .field label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px; color: var(--primary); }
+    .field input, .field select {
+      border: none;
+      border-bottom: 1px solid #b5cfc0;
+      background: transparent;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: var(--text);
+      padding: 3px 2px;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus { border-bottom-color: var(--primary); background: #fff; }
+
+    .macro-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 10px; }
+    .phase-pill {
+      position: relative;
+      background: var(--primary-mid);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 10px;
+      text-align: center;
+    }
+    .phase-pill span { display: block; font-weight: 700; font-size: 10.3px; }
+    .phase-pill small { opacity: 0.9; font-size: 9px; }
+    .phase-pill:not(:last-child)::after {
+      content: "➜";
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .flow-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .step-table { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+    .step-table th {
+      background: var(--primary-mid);
+      color: #fff;
+      text-align: left;
+      padding: 4.5px 5px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+      border: 1px solid var(--primary-mid);
+    }
+    .step-table td { border: 1px solid var(--border); padding: 4px 5px; vertical-align: middle; }
+    .step-table tbody tr:nth-child(even) { background: var(--primary-zebra); }
+    .step-row.validate { background: #fffbeb !important; }
+    .step-row.done { background: var(--success-light) !important; }
+
+    .step-num { font-weight: 800; color: var(--primary); text-align: center; width: 24px; }
+    .step-check { text-align: center; width: 24px; }
+    .step-check input[type="checkbox"] { width: 14px; height: 14px; accent-color: var(--primary-mid); cursor: pointer; }
+    .step-title { font-weight: 700; color: var(--text); }
+    .step-sub { display: block; font-size: 8.9px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+
+    .tag { display: inline-block; font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 3px; margin-left: 3px; vertical-align: middle; }
+    .tag-new { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .tag-warn { background: var(--warn-light); color: var(--warn); border: 1px solid var(--warn-border); }
+
+    .cell-input { width: 100%; border: none; background: transparent; font-size: 9.8px; font-family: inherit; color: var(--text); outline: none; }
+    .cell-input:focus { background: #fff; box-shadow: inset 0 -1px 0 var(--primary); }
+    .col-resp { width: 76px; }
+    .col-date { width: 76px; }
+    .col-obs { width: 88px; }
+
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 1.25fr 1.4fr; gap: 8px; }
+    .box { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; background: var(--primary-zebra); }
+    .box h3 { font-size: 9.4px; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .inline-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
+
+    textarea.obs-area {
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 4px 6px;
+      font-family: inherit;
+      font-size: 9.8px;
+      resize: none;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+    textarea.obs-area:focus { border-color: var(--primary); }
+
+    .legend {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.6px;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    /* Impressão SEMPRE em 1 única página A4 Horizontal (Paisagem) */
+    @page { size: A4 landscape; margin: 5.5mm 7mm; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar, .mobile-phase-bar, .mobile-phase-nav, .mobile-phase-banner { display: none !important; }
+      .sheet { max-width: 100%; border: none; box-shadow: none; padding: 0; border-radius: 0; }
+      .meta-grid { display: grid !important; grid-template-columns: 2.1fr 1.2fr 1.3fr 1.1fr 1fr 1fr !important; padding: 5px 8px; margin-bottom: 6px; }
+      .macro-flow { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; margin-bottom: 6px; }
+      .flow-columns { display: grid !important; grid-template-columns: 1fr 1fr !important; margin-bottom: 6px; }
+      .step-table { display: table !important; }
+      .step-table thead { display: table-header-group !important; }
+      .step-table tbody { display: table-row-group !important; }
+      .step-table tr.step-row { display: table-row !important; }
+      .step-table td { display: table-cell !important; padding: 2.8px 4.5px !important; border: 1px solid var(--border) !important; }
+      .step-table td.step-meta::before { display: none !important; }
+      .footer-grid { display: grid !important; grid-template-columns: 1.35fr 1.25fr 1.4fr !important; }
+      .header { flex-direction: row !important; padding-bottom: 5px; margin-bottom: 6px; }
+      .brand-logo { height: 36px; }
+      .phase-pill { padding: 4px 6px; }
+      .step-table th { padding: 3.5px 4.5px; }
+      .box { padding: 5px 7px; }
+      textarea.obs-area { height: 38px; }
+      .legend { margin-top: 4px; padding-top: 3px; }
+      .phase-pill, .step-table th, .step-table tbody tr:nth-child(even), .step-row.done, .step-row.validate, .sla-badge, .meta-grid, .box, .tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      input[type="date"]::-webkit-calendar-picker-indicator { display: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .meta-grid { grid-template-columns: repeat(3, 1fr); }
+      .flow-columns { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Mobile — Navegação em FASES + Cards tocáveis + Zero scroll horizontal */
+    @media (max-width: 768px) {
+      body { padding: 8px; }
+      .toolbar { position: sticky; top: 6px; padding: 10px; gap: 8px; }
+      .toolbar-left { width: 100%; justify-content: space-between; }
+      .autosave-hint { display: none; }
+      .toolbar-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      .toolbar-actions .btn-primary { grid-column: 1 / -1; }
+      button { padding: 10px 12px; font-size: 13.5px; }
+      .sheet { padding: 12px; border-radius: 10px; }
+      .header { flex-direction: column; align-items: flex-start; }
+      .brand-logo { height: 34px; }
+      .brand h1 { font-size: 14.5px; }
+      .sla-badge { width: 100%; text-align: left; }
+      .macro-flow { display: none; }
+
+      .mobile-phase-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+      .phase-tab {
+        background: var(--primary-zebra);
+        color: var(--primary);
+        border: 1.5px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 6px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .phase-tab small { font-size: 9.5px; font-weight: 500; opacity: 0.85; }
+      .phase-tab.active { background: var(--primary-mid); color: #fff; border-color: var(--primary); box-shadow: 0 2px 6px rgba(31, 81, 55, 0.22); }
+      .phase-tab.completed:not(.active) { background: var(--success-light); border-color: #86efac; color: #166534; }
+
+      .mobile-phase-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--primary-light);
+        border-left: 4px solid var(--primary-mid);
+        border-radius: 6px;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+      .mobile-phase-banner button.toggle-all-btn {
+        background: #fff;
+        color: var(--primary);
+        border: 1px solid var(--border);
+        padding: 4px 8px;
+        font-size: 11px;
+        border-radius: 5px;
+      }
+
+      body.mobile-phased [data-phase] { display: none; }
+      body.mobile-phased [data-phase].phase-visible { display: grid; }
+      body.mobile-phased .step-table:not(.has-visible-rows) { display: none; }
+
+      .meta-grid { grid-template-columns: 1fr; gap: 10px; padding: 10px; }
+      .field label { font-size: 10.5px; }
+      .field input, .field select { font-size: 16px; padding: 7px 8px; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+
+      .step-table, .step-table tbody { display: block; width: 100%; }
+      .step-table thead { display: none; }
+      .step-table tr.step-row {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        gap: 6px 8px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 8px;
+        background: #fff;
+      }
+      .step-table td { border: none; padding: 0; width: auto !important; text-align: left !important; }
+      .step-table td.step-num { grid-column: 1; grid-row: 1; font-size: 12px; background: var(--primary-light); border-radius: 6px; height: 28px; display: flex; align-items: center; justify-content: center; }
+      .step-table td.step-check { grid-column: 1; grid-row: 2; display: flex; align-items: center; justify-content: center; }
+      .step-check input[type="checkbox"] { width: 22px; height: 22px; }
+      .step-table td.step-desc { grid-column: 2; grid-row: 1 / span 2; }
+      .step-title { font-size: 13.5px; }
+      .step-sub { font-size: 11.5px; }
+      .step-table td.step-meta { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; }
+      .step-table td.step-meta::before { content: attr(data-label); font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--primary); }
+      .cell-input { font-size: 16px; padding: 7px 8px; background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+      .inline-fields { grid-template-columns: 1fr; gap: 8px; }
+      textarea.obs-area { font-size: 16px; height: 84px; padding: 8px; }
+      .mobile-phase-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 10px 0; }
+      .legend { flex-direction: column; align-items: flex-start; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body class="mobile-phased">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="progress-wrap">
+        <span>Progresso:</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText">0/15 (0%)</span>
+      </div>
+      <span class="autosave-hint">Salvo automaticamente no dispositivo</span>
+    </div>
+    <div class="toolbar-actions">
+      <button class="btn-primary" onclick="window.print()">Imprimir / PDF (A4 Horizontal)</button>
+      <button class="btn-secondary" onclick="exportJSON()">Exportar (.json)</button>
+      <button class="btn-danger" onclick="resetForm()">Nova OSC</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="header">
+      <div class="brand-wrap">
+        <img src="https://raw.githubusercontent.com/substratodigital/ong/main/public/brand/logo-horizontal.svg" alt="Fundação Net do Bem" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand">
+          <h1>FLUXOGRAMA DE PARCERIAS — FUNDAÇÃO NET DO BEM</h1>
+          <p>Ficha de Acompanhamento Padrão por OSC · Base MROSC (Lei nº 13.019/2014) · Alinhado em Reunião 22/12/2026</p>
+        </div>
+      </div>
+      <div class="sla-badge">
+        <strong>Meta SLA Interno: até 30 dias</strong>
+        <span>a partir do protocolo completo</span>
+      </div>
+    </header>
+
+    <nav class="mobile-phase-bar" aria-label="Fases do fluxo no mobile">
+      <button type="button" class="phase-tab active" data-target-phase="0" onclick="setPhase(0)"><span>Dados</span><small>OSC</small></button>
+      <button type="button" class="phase-tab" data-target-phase="1" onclick="setPhase(1)"><span>Fase 1</span><small id="badge-p1">0/4</small></button>
+      <button type="button" class="phase-tab" data-target-phase="2" onclick="setPhase(2)"><span>Fase 2</span><small id="badge-p2">0/3</small></button>
+      <button type="button" class="phase-tab" data-target-phase="3" onclick="setPhase(3)"><span>Fase 3</span><small id="badge-p3">0/4</small></button>
+      <button type="button" class="phase-tab" data-target-phase="4" onclick="setPhase(4)"><span>Fase 4</span><small id="badge-p4">0/3</small></button>
+      <button type="button" class="phase-tab" data-target-phase="5" onclick="setPhase(5)"><span>Fase 5</span><small id="badge-p5">0/1 + Fim</small></button>
+    </nav>
+
+    <div class="mobile-phase-banner">
+      <span id="phaseBannerTitle">Dados da Instituição / OSC</span>
+      <button type="button" class="toggle-all-btn" id="toggleAllBtn" onclick="toggleShowAll()">Ver tudo</button>
+    </div>
+
+    <section class="meta-grid" data-phase="0">
+      <div class="field"><label>Instituição / OSC</label><input type="text" data-key="osc_nome" placeholder="Ex.: Instituto Laços" /></div>
+      <div class="field"><label>CNPJ</label><input type="text" data-key="osc_cnpj" placeholder="00.000.000/0000-00" /></div>
+      <div class="field"><label>Contato / Representante</label><input type="text" data-key="osc_contato" placeholder="Nome / Telefone" /></div>
+      <div class="field">
+        <label>Modalidade</label>
+        <select data-key="modalidade">
+          <option value="">Selecionar...</option>
+          <option>Incubação (1 ano)</option>
+          <option>Fomento / Doação</option>
+          <option>Colaboração</option>
+          <option>Advocacy / Técnico</option>
+          <option>Capacitação</option>
+        </select>
+      </div>
+      <div class="field"><label>Nº Protocolo</label><input type="text" data-key="protocolo" placeholder="NDB-2027-001" /></div>
+      <div class="field"><label>Data de Início</label><input type="date" data-key="data_inicio" /></div>
+    </section>
+
+    <section class="macro-flow" aria-label="Etapas macro do fluxo">
+      <div class="phase-pill"><span>1. Triagem &amp; Pesquisa</span><small>Etapas 01 a 04</small></div>
+      <div class="phase-pill"><span>2. Visita &amp; Documentos</span><small>Etapas 05 a 07</small></div>
+      <div class="phase-pill"><span>3. Pareceres &amp; Aprovação</span><small>Etapas 08 a 11</small></div>
+      <div class="phase-pill"><span>4. Termo &amp; Publicação</span><small>Etapas 12 a 14</small></div>
+      <div class="phase-pill"><span>5. Monitoramento</span><small>Etapa 15 (Contínuo)</small></div>
+    </section>
+
+    <section class="flow-columns">
+      <table class="step-table" id="tableLeft">
+        <thead>
+          <tr>
+            <th style="text-align:center;">#</th>
+            <th style="text-align:center;">OK</th>
+            <th>Etapa do Fluxo (Entrada, Diagnóstico e Documentação)</th>
+            <th class="col-resp">Resp.</th>
+            <th class="col-date">Data</th>
+            <th class="col-obs">Obs. / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="step-row" data-step="1" data-phase="1">
+            <td class="step-num">01</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_1" aria-label="Concluir etapa 01" /></td>
+            <td class="step-desc"><span class="step-title">Solicitação da OSC</span><span class="step-sub">Mediante ofício ou contato informal</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_1" placeholder="Sandra/Agda" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_1" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_1" placeholder="Canal/Resumo" /></td>
+          </tr>
+          <tr class="step-row" data-step="2" data-phase="1">
+            <td class="step-num">02</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_2" aria-label="Concluir etapa 02" /></td>
+            <td class="step-desc"><span class="step-title">Preenchimento da Pesquisa</span><span class="step-sub">Caso não tenha respondido antes + relatório consolidado</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_2" placeholder="OSC/Maurício" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_2" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_2" placeholder="Relatório OK?" /></td>
+          </tr>
+          <tr class="step-row" data-step="3" data-phase="1">
+            <td class="step-num">03</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_3" aria-label="Concluir etapa 03" /></td>
+            <td class="step-desc"><span class="step-title">Aprovação da Presidência para Tratativas</span><span class="step-sub">Sinal verde inicial com base no pedido e na pesquisa</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_3" placeholder="André" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_3" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_3" placeholder="Aprovado?" /></td>
+          </tr>
+          <tr class="step-row" data-step="4" data-phase="1">
+            <td class="step-num">04</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_4" aria-label="Concluir etapa 04" /></td>
+            <td class="step-desc"><span class="step-title">Consulta Prévia das 5 Certidões <span class="tag tag-new">NOVO</span></span><span class="step-sub">Emissão online prévia de regularidade fiscal antes da visita</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_4" placeholder="Sandra" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_4" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_4" placeholder="Regular/Pend." /></td>
+          </tr>
+          <tr class="step-row" data-step="5" data-phase="2">
+            <td class="step-num">05</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_5" aria-label="Concluir etapa 05" /></td>
+            <td class="step-desc"><span class="step-title">Reunião com a Instituição</span><span class="step-sub">Equipe Net do Bem + OSC; validar pesquisa (PIA institucional)</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_5" placeholder="Equipe NDB" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_5" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_5" placeholder="Ata/Demanda" /></td>
+          </tr>
+          <tr class="step-row" data-step="6" data-phase="2">
+            <td class="step-num">06</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_6" aria-label="Concluir etapa 06" /></td>
+            <td class="step-desc"><span class="step-title">Envio da Solicitação de Documentações</span><span class="step-sub">Checklist (estatuto, regimento, CNPJ, certidões) pela Net do Bem</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_6" placeholder="Agda/Sandra" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_6" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_6" placeholder="E-mail enviado" /></td>
+          </tr>
+          <tr class="step-row" data-step="7" data-phase="2">
+            <td class="step-num">07</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_7" aria-label="Concluir etapa 07" /></td>
+            <td class="step-desc"><span class="step-title">Protocolo e Remessa das Documentações</span><span class="step-sub">Recebimento do checklist por e-mail pela entidade + nº protocolo</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_7" placeholder="OSC/Sandra" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_7" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_7" placeholder="Início SLA 30d" /></td>
+          </tr>
+          <tr class="step-row" data-step="8" data-phase="3">
+            <td class="step-num">08</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_8" aria-label="Concluir etapa 08" /></td>
+            <td class="step-desc"><span class="step-title">Parecer do Presidente (Valor e Orçamento)</span><span class="step-sub">Indica valor a ser liberado e disponibilidade orçamentária</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_8" placeholder="André" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_8" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_8" placeholder="R$ / Aprovado" /></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="step-table" id="tableRight">
+        <thead>
+          <tr>
+            <th style="text-align:center;">#</th>
+            <th style="text-align:center;">OK</th>
+            <th>Etapa do Fluxo (Pareceres, Formalização e Monitoramento)</th>
+            <th class="col-resp">Resp.</th>
+            <th class="col-date">Data</th>
+            <th class="col-obs">Obs. / Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="step-row" data-step="9" data-phase="3">
+            <td class="step-num">09</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_9" aria-label="Concluir etapa 09" /></td>
+            <td class="step-desc"><span class="step-title">Parecer Técnico</span><span class="step-sub">Art. 35, inciso V da Lei 13.019/2014 (aderência à assistência)</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_9" placeholder="Agda/Paty" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_9" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_9" placeholder="Favorável?" /></td>
+          </tr>
+          <tr class="step-row validate" data-step="10" data-phase="3">
+            <td class="step-num">10</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_10" aria-label="Concluir etapa 10" /></td>
+            <td class="step-desc"><span class="step-title">Parecer Contábil (NBC) <span class="tag tag-warn">VALIDAR ???</span></span><span class="step-sub">Atendimento da OSC às NBC (validar exigência/contador parceiro)</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_10" placeholder="Contab./Aud." /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_10" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_10" placeholder="Confirmar Jur." /></td>
+          </tr>
+          <tr class="step-row validate" data-step="11" data-phase="3">
+            <td class="step-num">11</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_11" aria-label="Concluir etapa 11" /></td>
+            <td class="step-desc"><span class="step-title">Parecer Jurídico + Dispensa Chamamento <span class="tag tag-warn">VALIDAR ????</span></span><span class="step-sub">Art. 35, inciso VI (Lei 13.019/2014) e justificativa da dispensa</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_11" placeholder="Dra. Larissa" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_11" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_11" placeholder="Validar modelo" /></td>
+          </tr>
+          <tr class="step-row" data-step="12" data-phase="4">
+            <td class="step-num">12</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_12" aria-label="Concluir etapa 12" /></td>
+            <td class="step-desc"><span class="step-title">Confecção do Termo de Parceria</span><span class="step-sub">Termo de Colaboração / Fomento / Parceria + assinaturas</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_12" placeholder="Dra. Larissa" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_12" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_12" placeholder="Assinado?" /></td>
+          </tr>
+          <tr class="step-row validate" data-step="13" data-phase="4">
+            <td class="step-num">13</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_13" aria-label="Concluir etapa 13" /></td>
+            <td class="step-desc"><span class="step-title">Publicação (Site + Imprensa Oficial) <span class="tag tag-warn">CHECAR I.O.</span></span><span class="step-sub">Publicar Plano de Trabalho e Termo no site da Net do Bem (e I.O. se aplicável)</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_13" placeholder="Maurício/Agda" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_13" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_13" placeholder="Link publicado" /></td>
+          </tr>
+          <tr class="step-row validate" data-step="14" data-phase="4">
+            <td class="step-num">14</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_14" aria-label="Concluir etapa 14" /></td>
+            <td class="step-desc"><span class="step-title">Ofício Comunicando o Ministério Público <span class="tag tag-warn">VALIDAR ????</span></span><span class="step-sub">Confirmar obrigatoriedade em contato com MP/SP responsável pela fiscalização</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_14" placeholder="Agda/Jurídico" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_14" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_14" placeholder="Protocolo MP" /></td>
+          </tr>
+          <tr class="step-row validate" data-step="15" data-phase="5">
+            <td class="step-num">15</td>
+            <td class="step-check"><input type="checkbox" data-key="chk_15" aria-label="Concluir etapa 15" /></td>
+            <td class="step-desc"><span class="step-title">Comissão de Monitoramento e Avaliação <span class="tag tag-warn">DEFINIR</span></span><span class="step-sub">Nomear 3 membros ativos + definir rotina de fiscalização / prestação de contas</span></td>
+            <td class="step-meta" data-label="Responsável"><input class="cell-input" data-key="resp_15" placeholder="Comissão (3)" /></td>
+            <td class="step-meta" data-label="Data"><input class="cell-input" type="date" data-key="dt_15" /></td>
+            <td class="step-meta" data-label="Obs. / Status"><input class="cell-input" data-key="obs_15" placeholder="Periodicidade" /></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="footer-grid" data-phase="5">
+      <div class="box">
+        <h3>Resumo Financeiro e Vigência</h3>
+        <div class="inline-fields">
+          <div class="field"><label>Valor Aprovado (R$)</label><input type="text" data-key="valor_aprovado" placeholder="R$ 0,00" /></div>
+          <div class="field"><label>Vigência / Prazo</label><input type="text" data-key="vigencia" placeholder="Ex.: 12 meses" /></div>
+          <div class="field"><label>Data Prevista Liberação</label><input type="date" data-key="data_liberacao" /></div>
+          <div class="field">
+            <label>Status Geral</label>
+            <select data-key="status_geral">
+              <option>Em Triagem</option>
+              <option>Aguardando Documentos</option>
+              <option>Em Pareceres</option>
+              <option>Aprovado / Em Execução</option>
+              <option>Em Monitoramento</option>
+              <option>Encerrado / Arquivado</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Comissão de Avaliação e Monitoramento (Mín. 3)</h3>
+        <div class="inline-fields">
+          <div class="field"><label>Membro 1 (Presidência/Coord.)</label><input type="text" data-key="comissao_1" placeholder="Nome" /></div>
+          <div class="field"><label>Membro 2 (Técnico)</label><input type="text" data-key="comissao_2" placeholder="Nome" /></div>
+          <div class="field"><label>Membro 3 (Apoio/Adm.)</label><input type="text" data-key="comissao_3" placeholder="Nome" /></div>
+          <div class="field"><label>Fiscalização / Auditoria</label><input type="text" data-key="fiscalizacao" placeholder="Trimestral / Semestral" /></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Observações Gerais / Pendências Jurídicas</h3>
+        <textarea class="obs-area" data-key="obs_geral" placeholder="Registre pendências de certidões, ressalvas do jurídico/MP, condições de repasse ou entregas acordadas..."></textarea>
+      </div>
+    </section>
+
+    <div class="mobile-phase-nav">
+      <button type="button" class="btn-secondary" id="prevPhaseBtn" onclick="stepPhase(-1)">← Fase Anterior</button>
+      <button type="button" class="btn-primary" id="nextPhaseBtn" onclick="stepPhase(1)">Próxima Fase →</button>
+    </div>
+
+    <div class="legend">
+      <span><strong>Legenda:</strong> Itens em destaque amarelo (<em>VALIDAR</em>) dependem de confirmação jurídica (Dra. Larissa) ou do contato com MP/SP responsável pela fiscalização (pós-20/01).</span>
+      <span>Fundação Net do Bem — netdobem.org.br · Controle de Parcerias (v2.1)</span>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "netdobem_fluxo_parceria_v2";
+    const PHASE_TITLES = [
+      "Dados da Instituição / OSC",
+      "Fase 1 — Triagem & Pesquisa (Etapas 01 a 04)",
+      "Fase 2 — Visita & Documentos (Etapas 05 a 07)",
+      "Fase 3 — Pareceres & Aprovação (Etapas 08 a 11)",
+      "Fase 4 — Termo & Publicação (Etapas 12 a 14)",
+      "Fase 5 — Monitoramento & Fechamento"
+    ];
+
+    let currentPhase = 0;
+    let showAllMobile = false;
+
+    function setPhase(phaseIdx) {
+      currentPhase = Math.max(0, Math.min(5, phaseIdx));
+      showAllMobile = false;
+      document.body.classList.add("mobile-phased");
+      document.getElementById("toggleAllBtn").textContent = "Ver tudo";
+      applyPhaseVisibility();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function stepPhase(delta) { setPhase(currentPhase + delta); }
+
+    function toggleShowAll() {
+      showAllMobile = !showAllMobile;
+      if (showAllMobile) {
+        document.body.classList.remove("mobile-phased");
+        document.getElementById("toggleAllBtn").textContent = "Voltar por fases";
+        document.getElementById("phaseBannerTitle").textContent = "Visualização Completa (Todas as Fases)";
+        document.querySelectorAll(".step-table").forEach(t => t.classList.add("has-visible-rows"));
+      } else {
+        document.body.classList.add("mobile-phased");
+        document.getElementById("toggleAllBtn").textContent = "Ver tudo";
+        applyPhaseVisibility();
+      }
+    }
+
+    function applyPhaseVisibility() {
+      document.querySelectorAll(".phase-tab").forEach((tab) => {
+        tab.classList.toggle("active", Number(tab.dataset.targetPhase) === currentPhase);
+      });
+      document.querySelectorAll("[data-phase]").forEach((el) => {
+        const match = Number(el.dataset.phase) === currentPhase;
+        el.classList.toggle("phase-visible", match);
+      });
+      document.querySelectorAll(".step-table").forEach((tbl) => {
+        const hasVisible = tbl.querySelectorAll("tr.step-row.phase-visible").length > 0;
+        tbl.classList.toggle("has-visible-rows", hasVisible);
+      });
+      document.getElementById("phaseBannerTitle").textContent = PHASE_TITLES[currentPhase];
+      document.getElementById("prevPhaseBtn").disabled = currentPhase === 0;
+      document.getElementById("nextPhaseBtn").disabled = currentPhase === 5;
+    }
+
+    function updateProgress() {
+      const checks = document.querySelectorAll('.step-check input[type="checkbox"]');
+      let done = 0;
+      const phaseCounts = { 1: [0,0], 2: [0,0], 3: [0,0], 4: [0,0], 5: [0,0] };
+      checks.forEach((chk) => {
+        const row = chk.closest(".step-row");
+        const ph = Number(row.dataset.phase);
+        if (phaseCounts[ph]) phaseCounts[ph][1]++;
+        if (chk.checked) {
+          done++;
+          if (phaseCounts[ph]) phaseCounts[ph][0]++;
+          row.classList.add("done");
+        } else {
+          row.classList.remove("done");
+        }
+      });
+      const pct = Math.round((done / checks.length) * 100);
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${done}/${checks.length} (${pct}%)`;
+      [1, 2, 3, 4, 5].forEach((ph) => {
+        const [d, t] = phaseCounts[ph];
+        const badge = document.getElementById(`badge-p${ph}`);
+        if (badge) badge.textContent = ph === 5 ? `${d}/${t} + Fim` : `${d}/${t}`;
+        const tab = document.querySelector(`.phase-tab[data-target-phase="${ph}"]`);
+        if (tab) tab.classList.toggle("completed", t > 0 && d === t);
+      });
+    }
+
+    function saveData() {
+      const data = {};
+      document.querySelectorAll("[data-key]").forEach((el) => {
+        data[el.dataset.key] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      updateProgress();
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const data = JSON.parse(raw);
+          document.querySelectorAll("[data-key]").forEach((el) => {
+            if (data[el.dataset.key] !== undefined) {
+              if (el.type === "checkbox") el.checked = Boolean(data[el.dataset.key]);
+              else el.value = data[el.dataset.key];
+            }
+          });
+        }
+      } catch (e) { console.error("Erro ao carregar dados:", e); }
+      updateProgress();
+      applyPhaseVisibility();
+    }
+
+    function resetForm() {
+      if (!confirm("Deseja limpar todos os campos para iniciar o fluxo de uma nova OSC?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      document.querySelectorAll("[data-key]").forEach((el) => {
+        if (el.type === "checkbox") el.checked = false;
+        else if (el.tagName === "SELECT") el.selectedIndex = 0;
+        else el.value = "";
+      });
+      updateProgress();
+      setPhase(0);
+    }
+
+    function exportJSON() {
+      const data = {};
+      document.querySelectorAll("[data-key]").forEach((el) => {
+        data[el.dataset.key] = el.type === "checkbox" ? el.checked : el.value;
+      });
+      const osc = (data.osc_nome || "osc").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `fluxo-parceria-${osc}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll("[data-key]").forEach((el) => {
+      el.addEventListener("input", saveData);
+      el.addEventListener("change", saveData);
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
